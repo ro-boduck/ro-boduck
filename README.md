@@ -21,7 +21,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/eva-ramiel-dark.gif" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/eva-ramiel-light.gif" />
-  <img align="left" src="./assets/eva-ramiel-dark.gif" alt="Animated ASCII art of Ramiel octahedron and crimson AT-Field ring" width="204" height="194" />
+  <img align="left" src="./assets/eva-ramiel-dark.gif" alt="Animated ASCII art of Ramiel octahedron and three interlocking crimson orbits" width="204" height="204" />
 </picture>
 
 <br />
