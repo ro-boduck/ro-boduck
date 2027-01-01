@@ -1,6 +1,6 @@
-"""Generate dual-theme Neon Genesis Evangelion micro-stats strip SVGs.
+"""Generate dual-theme fastfetch + btop TUI telemetry SVGs from live GitHub GraphQL data.
 
-Color tokens sampled directly from the profile hero banner:
+Color tokens sampled directly from the Neon Genesis Evangelion profile banner:
 - Cobalt sky:    #3b5fa3 / #89a6ca
 - Deep indigo:   #342e69
 - Ice cloud:     #dfeaf3
@@ -23,12 +23,24 @@ query($login: String!) {
     login
     contributionsCollection {
       totalCommitContributions
+      totalPullRequestContributions
       contributionCalendar {
         totalContributions
       }
     }
     repositories(first: 100, privacy: PUBLIC, isFork: false, ownerAffiliations: OWNER) {
       totalCount
+      nodes {
+        name
+        languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
+          edges {
+            size
+            node {
+              name
+            }
+          }
+        }
+      }
     }
   }
 }
@@ -36,25 +48,40 @@ query($login: String!) {
 
 THEMES = {
     "dark": {
-        "chip_bg": "#111622",
-        "chip_border": "#27324a",
-        "label": "#89a6ca",
-        "value": "#dfeaf3",
-        "icon": "#89a6ca",
-        "accent": "#d82858",
+        "bg": "#0d1117",
+        "panel": "#111622",
+        "border": "#27324a",
+        "title": "#89a6ca",
+        "key": "#89a6ca",
+        "val": "#dfeaf3",
+        "muted": "#6e82a3",
+        "accent": "#e5484d",
+        "track": "#1b2336",
+        "bars": ["#e5484d", "#dfeaf3", "#89a6ca", "#3b5fa3"],
     },
     "light": {
-        "chip_bg": "#f2f6fa",
-        "chip_border": "#c6d4e4",
-        "label": "#3b527a",
-        "value": "#171d2c",
-        "icon": "#3b5fa3",
-        "accent": "#821e5b",
+        "bg": "#ffffff",
+        "panel": "#f4f7fb",
+        "border": "#c6d4e4",
+        "title": "#3b5fa3",
+        "key": "#3b5fa3",
+        "val": "#171d2c",
+        "muted": "#536582",
+        "accent": "#a10330",
+        "track": "#dde6f0",
+        "bars": ["#a10330", "#171d2c", "#3b5fa3", "#6a88b8"],
     },
 }
 
-FONT_SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
-FONT_MONO = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+FONT_MONO = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace"
+
+PROFILE_ROWS = [
+    ("name", "Maliqy Tritata Numurti"),
+    ("edu", "Universitas Udayana, CS (GPA 3.8/4.0)"),
+    ("work", "PT Tirtamakmur Wisesa Abadi / PERATIN"),
+    ("focus", "agentic ai, full-stack web, appsec"),
+    ("langs", "Indonesian (native), English (fluent)"),
+]
 
 
 def fetch_graphql(login: str, token: str) -> dict:
@@ -65,7 +92,7 @@ def fetch_graphql(login: str, token: str) -> dict:
         headers={
             "Authorization": f"Bearer {token}",
             "Content-Type": "application/json",
-            "User-Agent": "maliqy-profile-stats",
+            "User-Agent": "maliqy-tui-telemetry",
         },
         method="POST",
     )
@@ -76,72 +103,112 @@ def fetch_graphql(login: str, token: str) -> dict:
     return data
 
 
-def build_strip_svg(user: dict, theme_name: str) -> str:
+def fmt_bytes(n: int) -> str:
+    if n >= 1_000_000:
+        return f"{n / 1_000_000:.1f} MB"
+    if n >= 1_000:
+        return f"{round(n / 1_000):,} KB"
+    return f"{n} B"
+
+
+def compute_languages(nodes: list[dict]) -> tuple[list[dict], int]:
+    totals: dict[str, int] = {}
+    for repo in nodes:
+        edges = (repo.get("languages") or {}).get("edges") or []
+        for edge in edges:
+            size = int(edge.get("size") or 0)
+            name = (edge.get("node") or {}).get("name")
+            if name and size > 0:
+                totals[name] = totals.get(name, 0) + size
+
+    grand = sum(totals.values())
+    if grand == 0:
+        return [], 0
+
+    ordered = sorted(totals.items(), key=lambda kv: kv[1], reverse=True)
+    top = []
+    for name, size in ordered[:4]:
+        top.append({"name": name, "size": size, "pct": size * 100.0 / grand})
+    return top, len(ordered)
+
+
+def pane_box(x: int, y: int, w: int, h: int, title: str, t: dict) -> str:
+    title_text = html.escape(title)
+    title_w = len(title) * 7.6 + 16
+    return (
+        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" fill="{t["panel"]}" stroke="{t["border"]}" stroke-width="1"/>'
+        f'<rect x="{x + 12}" y="{y - 7}" width="{title_w:.1f}" height="14" fill="{t["bg"]}"/>'
+        f'<text x="{x + 20}" y="{y + 4}" font-family="{FONT_MONO}" font-size="11.5" font-weight="600" fill="{t["title"]}">{title_text}</text>'
+    )
+
+
+def build_tui_panel(user: dict, theme_name: str) -> str:
     t = THEMES[theme_name]
     cc = user["contributionsCollection"]
     commits = f"{int(cc['totalCommitContributions']):,}"
     repos = f"{int(user['repositories']['totalCount']):,}"
     contribs = f"{int(cc['contributionCalendar']['totalContributions']):,}"
+    prs = f"{int(cc['totalPullRequestContributions']):,}"
+    top_langs, lang_count = compute_languages(user["repositories"]["nodes"])
 
-    items = [
-        {
-            "x": 16,
-            "w": 152,
-            "label": "commits",
-            "value": commits,
-            "icon": (
-                f'<circle cx="7" cy="7" r="2.75" fill="none" stroke="{t["icon"]}" stroke-width="1.5"/>'
-                f'<line x1="1" y1="7" x2="4.25" y2="7" stroke="{t["icon"]}" stroke-width="1.5" stroke-linecap="round"/>'
-                f'<line x1="9.75" y1="7" x2="13" y2="7" stroke="{t["icon"]}" stroke-width="1.5" stroke-linecap="round"/>'
-            ),
-        },
-        {
-            "x": 184,
-            "w": 132,
-            "label": "repos",
-            "value": repos,
-            "icon": (
-                f'<rect x="2.25" y="1.75" width="9.5" height="10.5" rx="1.5" fill="none" stroke="{t["icon"]}" stroke-width="1.5"/>'
-                f'<line x1="4.75" y1="5" x2="9.25" y2="5" stroke="{t["icon"]}" stroke-width="1.4" stroke-linecap="round"/>'
-                f'<line x1="4.75" y1="8.25" x2="8.25" y2="8.25" stroke="{t["icon"]}" stroke-width="1.4" stroke-linecap="round"/>'
-            ),
-        },
-        {
-            "x": 332,
-            "w": 192,
-            "label": "contributions",
-            "value": contribs,
-            "icon": (
-                f'<rect x="1.5" y="1.5" width="4.25" height="4.25" rx="0.8" fill="none" stroke="{t["icon"]}" stroke-width="1.4"/>'
-                f'<rect x="8.25" y="1.5" width="4.25" height="4.25" rx="0.8" fill="none" stroke="{t["icon"]}" stroke-width="1.4"/>'
-                f'<rect x="1.5" y="8.25" width="4.25" height="4.25" rx="0.8" fill="none" stroke="{t["icon"]}" stroke-width="1.4"/>'
-                f'<rect x="8.25" y="8.25" width="4.25" height="4.25" rx="0.8" fill="{t["accent"]}"/>'
-            ),
-        },
+    parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="640" height="372" viewBox="0 0 640 372" '
+        f'role="img" aria-label="Maliqy Tritata Numurti TUI profile telemetry panel">',
+        f"  <title>Maliqy Tritata Numurti TUI profile telemetry</title>",
+        f'  <rect width="640" height="372" fill="{t["bg"]}"/>',
     ]
 
-    chips = []
-    for item in items:
-        x = item["x"]
-        w = item["w"]
-        label = html.escape(item["label"])
-        val = html.escape(item["value"])
-        chips.append(
-            f'<g transform="translate({x}, 2)">'
-            f'<rect x="0.5" y="0.5" width="{w - 1}" height="31" rx="4" fill="{t["chip_bg"]}" stroke="{t["chip_border"]}" stroke-width="1"/>'
-            f'<g transform="translate(12, 9)">{item["icon"]}</g>'
-            f'<text x="34" y="20.5" font-family="{FONT_SANS}" font-size="12.5" font-weight="400" fill="{t["label"]}">{label}</text>'
-            f'<text x="{w - 14}" y="20.5" text-anchor="end" font-family="{FONT_MONO}" font-size="12.5" font-weight="600" fill="{t["value"]}">{val}</text>'
-            f"</g>"
+    # Pane 1: fastfetch-style profile specs (y=12..148)
+    parts.append(pane_box(8, 12, 624, 134, "profile", t))
+    for idx, (k, v) in enumerate(PROFILE_ROWS):
+        ry = 40 + idx * 22
+        parts.append(
+            f'<text x="26" y="{ry}" font-family="{FONT_MONO}" font-size="12" fill="{t["key"]}">{html.escape(k)}</text>'
+            f'<text x="98" y="{ry}" font-family="{FONT_MONO}" font-size="12" fill="{t["val"]}">{html.escape(v)}</text>'
         )
 
-    return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="540" height="36" viewBox="0 0 540 36" '
-        f'role="img" aria-label="GitHub public stats: {commits} commits, {repos} repos, {contribs} contributions">\n'
-        f"  <title>GitHub public stats</title>\n"
-        f"  {''.join(chips)}\n"
-        f"</svg>\n"
-    )
+    # Pane 2: GitHub live telemetry (y=162..224)
+    parts.append(pane_box(8, 162, 624, 62, "github telemetry (12 mo)", t))
+    stats = [
+        ("commits", commits, 26),
+        ("repos", repos, 182),
+        ("contributions", contribs, 314),
+        ("pull requests", prs, 492),
+    ]
+    for idx, (label, value, sx) in enumerate(stats):
+        val_col = t["accent"] if label == "contributions" else t["val"]
+        parts.append(
+            f'<text x="{sx}" y="188" font-family="{FONT_MONO}" font-size="11" fill="{t["muted"]}">{html.escape(label)}</text>'
+            f'<text x="{sx}" y="210" font-family="{FONT_MONO}" font-size="16" font-weight="700" fill="{val_col}">{html.escape(value)}</text>'
+        )
+
+    # Pane 3: btop-style real language distribution (y=240..364)
+    pane_title = f"languages ({lang_count} across public source)"
+    parts.append(pane_box(8, 240, 624, 124, pane_title, t))
+    segs = 28
+    seg_w = 8
+    seg_gap = 3
+    bar_x = 132
+    for idx, lang in enumerate(top_langs):
+        ry = 272 + idx * 24
+        filled = max(1, round(segs * lang["pct"] / 100.0))
+        bar_col = t["bars"][idx % len(t["bars"])]
+        parts.append(
+            f'<text x="26" y="{ry}" font-family="{FONT_MONO}" font-size="12" fill="{t["val"]}">{html.escape(lang["name"])}</text>'
+        )
+        for s in range(segs):
+            bx = bar_x + s * (seg_w + seg_gap)
+            fill = bar_col if s < filled else t["track"]
+            parts.append(f'<rect x="{bx}" y="{ry - 10}" width="{seg_w}" height="10" rx="1.5" fill="{fill}"/>')
+        pct_str = f"{lang['pct']:5.1f}%"
+        size_str = fmt_bytes(lang["size"])
+        parts.append(
+            f'<text x="518" y="{ry}" text-anchor="end" font-family="{FONT_MONO}" font-size="12" font-weight="600" fill="{t["val"]}">{html.escape(pct_str)}</text>'
+            f'<text x="614" y="{ry}" text-anchor="end" font-family="{FONT_MONO}" font-size="11.5" fill="{t["muted"]}">{html.escape(size_str)}</text>'
+        )
+
+    parts.append("</svg>\n")
+    return "\n".join(parts)
 
 
 def main() -> int:
@@ -166,11 +233,11 @@ def main() -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     for theme_name in ("dark", "light"):
-        (out_dir / f"stats-strip-{theme_name}.svg").write_text(
-            build_strip_svg(user, theme_name), encoding="utf-8"
+        (out_dir / f"tui-panel-{theme_name}.svg").write_text(
+            build_tui_panel(user, theme_name), encoding="utf-8"
         )
 
-    print(f"Generated Eva micro-stats strips in {out_dir}")
+    print(f"Generated TUI telemetry SVGs in {out_dir}")
     return 0
 
 

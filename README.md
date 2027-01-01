@@ -8,29 +8,16 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-strip-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/stats-strip-light.svg" />
-    <img src="./assets/stats-strip-dark.svg" alt="GitHub public stats: commits, repos, and contributions" width="540" height="36" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/ramiel-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/ramiel-light.svg" />
+    <img src="./assets/ramiel-dark.svg" alt="Animated ASCII vector art of Ramiel octahedron and three crimson orbital ellipses" width="36%" />
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/tui-panel-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/tui-panel-light.svg" />
+    <img src="./assets/tui-panel-dark.svg" alt="TUI profile specifications, GitHub telemetry, and live public language distribution" width="62%" />
   </picture>
 </p>
-
-<br />
-
-<h3 align="center">About</h3>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/eva-ramiel-dark.gif" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/eva-ramiel-light.gif" />
-  <img align="left" src="./assets/eva-ramiel-dark.gif" alt="Animated ASCII art of Ramiel octahedron and three interlocking crimson orbits" width="204" height="204" />
-</picture>
-
-<br />
-
-**Maliqy Tritata Numurti**
-
-Computer Science undergraduate at Universitas Udayana (GPA 3.8/4.0), AI software developer, and open-source contributor. I build agentic workflows, full-stack web applications, internal platforms, and security-tested infrastructure across Python, TypeScript, Go, and Laravel.
-
-<br clear="left" />
 
 <br />
 

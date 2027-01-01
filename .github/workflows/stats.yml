@@ -1,4 +1,4 @@
-name: Update profile stats strip
+name: Update TUI telemetry panel
 
 on:
   schedule:
@@ -27,20 +27,20 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Regenerate micro-stats strip SVGs
+      - name: Regenerate TUI telemetry SVGs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USER: ${{ github.repository_owner }}
         run: python .github/scripts/generate_stats.py --out-dir assets
 
-      - name: Commit updated SVGs if changed
+      - name: Commit updated TUI SVGs if changed
         run: |
-          if git diff --quiet assets/stats-strip-*.svg; then
-            echo "No changes to stats strip SVGs."
+          if git diff --quiet assets/tui-panel-*.svg; then
+            echo "No changes to TUI panel SVGs."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/stats-strip-dark.svg assets/stats-strip-light.svg
-          git commit -m "chore: refresh profile micro-stats strip"
+          git add assets/tui-panel-dark.svg assets/tui-panel-light.svg
+          git commit -m "chore: refresh TUI telemetry panel SVGs"
           git push

@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="372" viewBox="0 0 640 372" role="img" aria-label="Maliqy Tritata Numurti TUI profile telemetry panel">
+  <title>Maliqy Tritata Numurti TUI profile telemetry</title>
+  <rect width="640" height="372" fill="#0d1117"/>
+<rect x="8" y="12" width="624" height="134" rx="4" fill="#111622" stroke="#27324a" stroke-width="1"/><rect x="20" y="5" width="69.2" height="14" fill="#0d1117"/><text x="28" y="16" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" fill="#89a6ca">profile</text>
+<text x="26" y="40" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#89a6ca">name</text><text x="98" y="40" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#dfeaf3">Maliqy Tritata Numurti</text>
+<text x="26" y="62" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#89a6ca">edu</text><text x="98" y="62" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#dfeaf3">Universitas Udayana, CS (GPA 3.8/4.0)</text>
+<text x="26" y="84" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#89a6ca">work</text><text x="98" y="84" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#dfeaf3">PT Tirtamakmur Wisesa Abadi / PERATIN</text>
+<text x="26" y="106" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#89a6ca">focus</text><text x="98" y="106" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#dfeaf3">agentic ai, full-stack web, appsec</text>
+<text x="26" y="128" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#89a6ca">langs</text><text x="98" y="128" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#dfeaf3">Indonesian (native), English (fluent)</text>
+<rect x="8" y="162" width="624" height="62" rx="4" fill="#111622" stroke="#27324a" stroke-width="1"/><rect x="20" y="155" width="198.4" height="14" fill="#0d1117"/><text x="28" y="166" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" fill="#89a6ca">github telemetry (12 mo)</text>
+<text x="26" y="188" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#6e82a3">commits</text><text x="26" y="210" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" fill="#dfeaf3">146</text>
+<text x="182" y="188" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#6e82a3">repos</text><text x="182" y="210" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" fill="#dfeaf3">12</text>
+<text x="314" y="188" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#6e82a3">contributions</text><text x="314" y="210" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" fill="#e5484d">163</text>
+<text x="492" y="188" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#6e82a3">pull requests</text><text x="492" y="210" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" fill="#dfeaf3">3</text>
+<rect x="8" y="240" width="624" height="124" rx="4" fill="#111622" stroke="#27324a" stroke-width="1"/><rect x="20" y="233" width="282.0" height="14" fill="#0d1117"/><text x="28" y="244" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" fill="#89a6ca">languages (10 across public source)</text>
+<text x="26" y="272" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#dfeaf3">JavaScript</text>
+<rect x="132" y="262" width="8" height="10" rx="1.5" fill="#e5484d"/>
+<rect x="143" y="262" width="8" height="10" rx="1.5" fill="#e5484d"/>
+<rect x="154" y="262" width="8" height="10" rx="1.5" fill="#e5484d"/>
+<rect x="165" y="262" width="8" height="10" rx="1.5" fill="#e5484d"/>
+<rect x="176" y="262" width="8" height="10" rx="1.5" fill="#e5484d"/>
+<rect x="187" y="262" width="8" height="10" rx="1.5" fill="#e5484d"/>
+<rect x="198" y="262" width="8" height="10" rx="1.5" fill="#e5484d"/>
+<rect x="209" y="262" width="8" height="10" rx="1.5" fill="#e5484d"/>
+<rect x="220" y="262" width="8" height="10" rx="1.5" fill="#e5484d"/>
+<rect x="231" y="262" width="8" height="10" rx="1.5" fill="#e5484d"/>
+<rect x="242" y="262" width="8" height="10" rx="1.5" fill="#e5484d"/>
+<rect x="253" y="262" width="8" height="10" rx="1.5" fill="#e5484d"/>
+<rect x="264" y="262" width="8" height="10" rx="1.5" fill="#e5484d"/>
+<rect x="275" y="262" width="8" height="10" rx="1.5" fill="#e5484d"/>
+<rect x="286" y="262" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="297" y="262" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="308" y="262" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="319" y="262" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="330" y="262" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="341" y="262" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="352" y="262" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="363" y="262" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="374" y="262" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="385" y="262" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="396" y="262" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="407" y="262" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="418" y="262" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="429" y="262" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<text x="518" y="272" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#dfeaf3"> 50.4%</text><text x="614" y="272" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#6e82a3">3.6 MB</text>
+<text x="26" y="296" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#dfeaf3">Python</text>
+<rect x="132" y="286" width="8" height="10" rx="1.5" fill="#dfeaf3"/>
+<rect x="143" y="286" width="8" height="10" rx="1.5" fill="#dfeaf3"/>
+<rect x="154" y="286" width="8" height="10" rx="1.5" fill="#dfeaf3"/>
+<rect x="165" y="286" width="8" height="10" rx="1.5" fill="#dfeaf3"/>
+<rect x="176" y="286" width="8" height="10" rx="1.5" fill="#dfeaf3"/>
+<rect x="187" y="286" width="8" height="10" rx="1.5" fill="#dfeaf3"/>
+<rect x="198" y="286" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="209" y="286" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="220" y="286" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="231" y="286" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="242" y="286" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="253" y="286" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="264" y="286" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="275" y="286" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="286" y="286" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="297" y="286" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="308" y="286" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="319" y="286" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="330" y="286" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="341" y="286" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="352" y="286" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="363" y="286" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="374" y="286" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="385" y="286" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="396" y="286" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="407" y="286" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="418" y="286" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="429" y="286" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<text x="518" y="296" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#dfeaf3"> 19.7%</text><text x="614" y="296" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#6e82a3">1.4 MB</text>
+<text x="26" y="320" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#dfeaf3">TypeScript</text>
+<rect x="132" y="310" width="8" height="10" rx="1.5" fill="#89a6ca"/>
+<rect x="143" y="310" width="8" height="10" rx="1.5" fill="#89a6ca"/>
+<rect x="154" y="310" width="8" height="10" rx="1.5" fill="#89a6ca"/>
+<rect x="165" y="310" width="8" height="10" rx="1.5" fill="#89a6ca"/>
+<rect x="176" y="310" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="187" y="310" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="198" y="310" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="209" y="310" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="220" y="310" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="231" y="310" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="242" y="310" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="253" y="310" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="264" y="310" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="275" y="310" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="286" y="310" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="297" y="310" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="308" y="310" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="319" y="310" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="330" y="310" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="341" y="310" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="352" y="310" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="363" y="310" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="374" y="310" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="385" y="310" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="396" y="310" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="407" y="310" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="418" y="310" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="429" y="310" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<text x="518" y="320" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#dfeaf3"> 15.4%</text><text x="614" y="320" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#6e82a3">1.1 MB</text>
+<text x="26" y="344" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#dfeaf3">Blade</text>
+<rect x="132" y="334" width="8" height="10" rx="1.5" fill="#3b5fa3"/>
+<rect x="143" y="334" width="8" height="10" rx="1.5" fill="#3b5fa3"/>
+<rect x="154" y="334" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="165" y="334" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="176" y="334" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="187" y="334" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="198" y="334" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="209" y="334" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="220" y="334" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="231" y="334" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="242" y="334" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="253" y="334" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="264" y="334" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="275" y="334" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="286" y="334" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="297" y="334" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="308" y="334" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="319" y="334" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="330" y="334" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="341" y="334" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="352" y="334" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="363" y="334" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="374" y="334" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="385" y="334" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="396" y="334" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="407" y="334" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="418" y="334" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<rect x="429" y="334" width="8" height="10" rx="1.5" fill="#1b2336"/>
+<text x="518" y="344" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#dfeaf3">  6.4%</text><text x="614" y="344" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#6e82a3">459 KB</text>
+</svg>
