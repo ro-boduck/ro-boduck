@@ -32,7 +32,7 @@
       <td>
         <strong>PT Tirtamakmur Wisesa Abadi</strong> (2026 to Present)<br />
         AI Software Developer<br />
-        Built an agentic telemarketer system for outbound calls and lead follow-ups, and an end-to-end RO quotation and BoM pipeline generating client pricing proposals.
+        Built an agentic telemarketer for outbound calls and lead follow-ups, plus the quotation pipeline in <a href="https://github.com/ro-boduck/tiwa-ro-quotation">tiwa-ro-quotation</a>.
       </td>
     </tr>
     <tr>
@@ -62,7 +62,7 @@
   </tbody>
 </table>
 
-<sub>Independent work: Open-Source Contributor (2026 to Present) and Freelance Website Developer (2025 to 2026, WordPress and WooCommerce storefronts including Westside Muzeeeq Record Store, Cloudflare, and technical SEO).</sub>
+<sub>Independent work: Open-Source Contributor (2026 to Present) and Freelance Website Developer (2025 to 2026, WordPress and WooCommerce storefronts such as Westside Muzeeeq Record Store, Cloudflare, and technical SEO).</sub>
 
 <br />
 
@@ -97,22 +97,22 @@
 
 <p>
   <a href="https://github.com/ro-boduck/tiwa-ro-quotation"><img src="https://img.shields.io/badge/tiwa--ro--quotation-111622?style=flat-square&logo=python&logoColor=dfeaf3" alt="tiwa-ro-quotation repository" height="22" /></a>
-  &nbsp; Reverse osmosis quotation and 16-category BoM automation system in FastAPI and Next.js for PT Tirtamakmur Wisesa Abadi, exporting proposals to Excel, Word, and PDF.
+  &nbsp; Reverse osmosis quotation and 16-category BoM builder in FastAPI and Next.js that exports Excel, Word, and PDF proposals.
 </p>
 
 <p>
   <a href="https://github.com/ro-boduck/sistem-keuangan-tk2"><img src="https://img.shields.io/badge/sistem--keuangan--tk2-111622?style=flat-square&logo=laravel&logoColor=dfeaf3" alt="sistem-keuangan-tk2 repository" height="22" /></a>
-  &nbsp; Laravel school tuition portal with admin and guardian roles, bulk invoicing, payment proof verification, and digital receipts (<a href="https://sistem-keuangan-tk2.vercel.app">live site</a>).
+  &nbsp; Laravel school tuition portal with admin and guardian roles, bulk invoicing, payment proof verification, and digital receipts (<a href="https://sistem-keuangan-tk2.vercel.app">sistem-keuangan-tk2.vercel.app</a>).
 </p>
 
 <p>
   <a href="https://github.com/ro-boduck/jumpalagi"><img src="https://img.shields.io/badge/jumpalagi-111622?style=flat-square&logo=nextdotjs&logoColor=dfeaf3" alt="jumpalagi repository" height="22" /></a>
-  &nbsp; Bilingual (EN/ID) reunion planner covering Bandung, Solo, and Dieng with 3D Mapbox venue views and email consultation (<a href="https://jumpalagi.vercel.app">live site</a>).
+  &nbsp; Bilingual (EN/ID) reunion planner for Bandung, Solo, and Dieng with 3D Mapbox venue views and email consultation (<a href="https://jumpalagi.vercel.app">jumpalagi.vercel.app</a>).
 </p>
 
 <p>
   <a href="https://github.com/ro-boduck/litera"><img src="https://img.shields.io/badge/litera-111622?style=flat-square&logo=react&logoColor=dfeaf3" alt="litera repository" height="22" /></a>
-  &nbsp; Financial literacy and consumer protection portal built with Bank Indonesia Jawa Barat, including quizzes and a split-screen course editor (<a href="https://litera-mauve.vercel.app">live site</a>).
+  &nbsp; Financial literacy and consumer protection portal built with Bank Indonesia Jawa Barat, with quizzes and a split-screen course editor (<a href="https://litera-mauve.vercel.app">litera-mauve.vercel.app</a>).
 </p>
 
 <br />
@@ -182,8 +182,8 @@
 <h3 align="center">Connect</h3>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/maliqynumurti"><img src="https://img.shields.io/badge/LinkedIn-3b5fa3?style=flat-square" alt="LinkedIn profile for Maliqy Tritata Numurti" height="24" /></a>
   <a href="mailto:maliqynumurti@gmail.com"><img src="https://img.shields.io/badge/maliqynumurti@gmail.com-821e5b?style=flat-square&logo=gmail&logoColor=dfeaf3" alt="Email Maliqy Tritata Numurti" height="24" /></a>
+  <a href="https://www.linkedin.com/in/maliqynumurti"><img src="https://img.shields.io/badge/LinkedIn-111622?style=flat-square" alt="LinkedIn profile for Maliqy Tritata Numurti" height="24" /></a>
   <a href="https://github.com/ro-boduck"><img src="https://img.shields.io/badge/GitHub-111622?style=flat-square&logo=github&logoColor=dfeaf3" alt="GitHub profile" height="24" /></a>
 </p>
 

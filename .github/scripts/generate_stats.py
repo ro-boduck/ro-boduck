@@ -1,4 +1,4 @@
-"""Generate dual-theme fastfetch + btop TUI telemetry SVGs from live GitHub GraphQL data.
+"""Generate dual-theme TUI telemetry SVGs from live GitHub GraphQL data.
 
 Color tokens sampled directly from the Neon Genesis Evangelion profile banner:
 - Cobalt sky:    #3b5fa3 / #89a6ca
@@ -51,11 +51,11 @@ THEMES = {
         "bg": "#0d1117",
         "panel": "#111622",
         "border": "#27324a",
+        "rule": "#1e273a",
         "title": "#89a6ca",
         "key": "#89a6ca",
         "val": "#dfeaf3",
-        "muted": "#6e82a3",
-        "accent": "#e5484d",
+        "muted": "#7b91b2",
         "track": "#1b2336",
         "bars": ["#e5484d", "#dfeaf3", "#89a6ca", "#3b5fa3"],
     },
@@ -63,11 +63,11 @@ THEMES = {
         "bg": "#ffffff",
         "panel": "#f4f7fb",
         "border": "#c6d4e4",
+        "rule": "#d7e2ee",
         "title": "#3b5fa3",
         "key": "#3b5fa3",
         "val": "#171d2c",
         "muted": "#536582",
-        "accent": "#a10330",
         "track": "#dde6f0",
         "bars": ["#a10330", "#171d2c", "#3b5fa3", "#6a88b8"],
     },
@@ -76,11 +76,10 @@ THEMES = {
 FONT_MONO = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace"
 
 PROFILE_ROWS = [
-    ("name", "Maliqy Tritata Numurti"),
-    ("edu", "Universitas Udayana, CS (GPA 3.8/4.0)"),
-    ("work", "PT Tirtamakmur Wisesa Abadi / PERATIN"),
-    ("focus", "agentic ai, full-stack web, appsec"),
-    ("langs", "Indonesian (native), English (fluent)"),
+    ("Name", "Maliqy Tritata Numurti"),
+    ("Role", "AI software developer and CS student"),
+    ("Focus", "Agentic workflows, full-stack web, app security"),
+    ("Spoken", "Indonesian (native), English (fluent)"),
 ]
 
 
@@ -103,15 +102,7 @@ def fetch_graphql(login: str, token: str) -> dict:
     return data
 
 
-def fmt_bytes(n: int) -> str:
-    if n >= 1_000_000:
-        return f"{n / 1_000_000:.1f} MB"
-    if n >= 1_000:
-        return f"{round(n / 1_000):,} KB"
-    return f"{n} B"
-
-
-def compute_languages(nodes: list[dict]) -> tuple[list[dict], int]:
+def compute_languages(nodes: list[dict]) -> list[dict]:
     totals: dict[str, int] = {}
     for repo in nodes:
         edges = (repo.get("languages") or {}).get("edges") or []
@@ -123,88 +114,88 @@ def compute_languages(nodes: list[dict]) -> tuple[list[dict], int]:
 
     grand = sum(totals.values())
     if grand == 0:
-        return [], 0
+        return []
 
     ordered = sorted(totals.items(), key=lambda kv: kv[1], reverse=True)
-    top = []
-    for name, size in ordered[:4]:
-        top.append({"name": name, "size": size, "pct": size * 100.0 / grand})
-    return top, len(ordered)
-
-
-def pane_box(x: int, y: int, w: int, h: int, title: str, t: dict) -> str:
-    title_text = html.escape(title)
-    title_w = len(title) * 7.6 + 16
-    return (
-        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" fill="{t["panel"]}" stroke="{t["border"]}" stroke-width="1"/>'
-        f'<rect x="{x + 12}" y="{y - 7}" width="{title_w:.1f}" height="14" fill="{t["bg"]}"/>'
-        f'<text x="{x + 20}" y="{y + 4}" font-family="{FONT_MONO}" font-size="11.5" font-weight="600" fill="{t["title"]}">{title_text}</text>'
-    )
+    return [{"name": name, "pct": size * 100.0 / grand} for name, size in ordered[:4]]
 
 
 def build_tui_panel(user: dict, theme_name: str) -> str:
     t = THEMES[theme_name]
     cc = user["contributionsCollection"]
+    contribs = f"{int(cc['contributionCalendar']['totalContributions']):,}"
     commits = f"{int(cc['totalCommitContributions']):,}"
     repos = f"{int(user['repositories']['totalCount']):,}"
-    contribs = f"{int(cc['contributionCalendar']['totalContributions']):,}"
     prs = f"{int(cc['totalPullRequestContributions']):,}"
-    top_langs, lang_count = compute_languages(user["repositories"]["nodes"])
+    top_langs = compute_languages(user["repositories"]["nodes"])
 
+    # One outer 1px border (U28), shared x=24..616 edges (U25), 4px spacing scale (U18).
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="640" height="372" viewBox="0 0 640 372" '
-        f'role="img" aria-label="Maliqy Tritata Numurti TUI profile telemetry panel">',
-        f"  <title>Maliqy Tritata Numurti TUI profile telemetry</title>",
-        f'  <rect width="640" height="372" fill="{t["bg"]}"/>',
+        '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="372" viewBox="0 0 640 372" '
+        'role="img" aria-label="Maliqy Tritata Numurti profile summary, GitHub activity, and top languages">',
+        "  <title>Maliqy Tritata Numurti profile summary and GitHub activity</title>",
+        f'  <rect x="0.5" y="0.5" width="639" height="371" rx="4" fill="{t["panel"]}" stroke="{t["border"]}" stroke-width="1"/>',
     ]
 
-    # Pane 1: fastfetch-style profile specs (y=12..148)
-    parts.append(pane_box(8, 12, 624, 134, "profile", t))
+    # Section 1: Profile specs (y=24..140, 24px row rhythm)
+    parts.append(
+        f'  <text x="24" y="32" font-family="{FONT_MONO}" font-size="12" font-weight="600" fill="{t["title"]}">Profile</text>'
+    )
     for idx, (k, v) in enumerate(PROFILE_ROWS):
-        ry = 40 + idx * 22
+        ry = 60 + idx * 24
         parts.append(
-            f'<text x="26" y="{ry}" font-family="{FONT_MONO}" font-size="12" fill="{t["key"]}">{html.escape(k)}</text>'
-            f'<text x="98" y="{ry}" font-family="{FONT_MONO}" font-size="12" fill="{t["val"]}">{html.escape(v)}</text>'
+            f'  <text x="24" y="{ry}" font-family="{FONT_MONO}" font-size="12" fill="{t["key"]}">{html.escape(k)}</text>'
+            f'  <text x="104" y="{ry}" font-family="{FONT_MONO}" font-size="12" fill="{t["val"]}">{html.escape(v)}</text>'
         )
 
-    # Pane 2: GitHub live telemetry (y=162..224)
-    parts.append(pane_box(8, 162, 624, 62, "github telemetry (12 mo)", t))
-    stats = [
-        ("commits", commits, 26),
-        ("repos", repos, 182),
-        ("contributions", contribs, 314),
-        ("pull requests", prs, 492),
+    # Hairline divider (U28)
+    parts.append(f'  <line x1="24" y1="152" x2="616" y2="152" stroke="{t["rule"]}" stroke-width="1"/>')
+
+    # Section 2: GitHub activity (12 mo), with Contributions leading visually (U23) in neutral ink (U29)
+    parts.append(
+        f'  <text x="24" y="176" font-family="{FONT_MONO}" font-size="12" font-weight="600" fill="{t["title"]}">GitHub activity (12 mo)</text>'
+    )
+    # Primary figure (contributions) at 20px bold; supporting counts at 14px medium
+    parts.append(
+        f'  <text x="24" y="200" font-family="{FONT_MONO}" font-size="11" fill="{t["muted"]}">Contributions</text>'
+        f'  <text x="24" y="224" font-family="{FONT_MONO}" font-size="20" font-weight="700" fill="{t["val"]}">{html.escape(contribs)}</text>'
+    )
+    supporting = [
+        ("Commits", commits, 200),
+        ("Public repos", repos, 344),
+        ("Pull requests", prs, 488),
     ]
-    for idx, (label, value, sx) in enumerate(stats):
-        val_col = t["accent"] if label == "contributions" else t["val"]
+    for label, value, sx in supporting:
         parts.append(
-            f'<text x="{sx}" y="188" font-family="{FONT_MONO}" font-size="11" fill="{t["muted"]}">{html.escape(label)}</text>'
-            f'<text x="{sx}" y="210" font-family="{FONT_MONO}" font-size="16" font-weight="700" fill="{val_col}">{html.escape(value)}</text>'
+            f'  <text x="{sx}" y="200" font-family="{FONT_MONO}" font-size="11" fill="{t["muted"]}">{html.escape(label)}</text>'
+            f'  <text x="{sx}" y="220" font-family="{FONT_MONO}" font-size="15" font-weight="600" fill="{t["val"]}">{html.escape(value)}</text>'
         )
 
-    # Pane 3: btop-style real language distribution (y=240..364)
-    pane_title = f"languages ({lang_count} across public source)"
-    parts.append(pane_box(8, 240, 624, 124, pane_title, t))
-    segs = 28
+    # Hairline divider (U28)
+    parts.append(f'  <line x1="24" y1="244" x2="616" y2="244" stroke="{t["rule"]}" stroke-width="1"/>')
+
+    # Section 3: Languages, square segments (U30), single percentage readout (U14), aligned to x=616 (U25)
+    parts.append(
+        f'  <text x="24" y="268" font-family="{FONT_MONO}" font-size="12" font-weight="600" fill="{t["title"]}">Top languages</text>'
+    )
+    segs = 36
     seg_w = 8
-    seg_gap = 3
-    bar_x = 132
+    seg_gap = 4
+    bar_x = 124
     for idx, lang in enumerate(top_langs):
-        ry = 272 + idx * 24
+        ry = 296 + idx * 20
         filled = max(1, round(segs * lang["pct"] / 100.0))
         bar_col = t["bars"][idx % len(t["bars"])]
         parts.append(
-            f'<text x="26" y="{ry}" font-family="{FONT_MONO}" font-size="12" fill="{t["val"]}">{html.escape(lang["name"])}</text>'
+            f'  <text x="24" y="{ry}" font-family="{FONT_MONO}" font-size="12" fill="{t["val"]}">{html.escape(lang["name"])}</text>'
         )
         for s in range(segs):
             bx = bar_x + s * (seg_w + seg_gap)
             fill = bar_col if s < filled else t["track"]
-            parts.append(f'<rect x="{bx}" y="{ry - 10}" width="{seg_w}" height="10" rx="1.5" fill="{fill}"/>')
+            parts.append(f'  <rect x="{bx}" y="{ry - 10}" width="{seg_w}" height="10" fill="{fill}"/>')
         pct_str = f"{lang['pct']:5.1f}%"
-        size_str = fmt_bytes(lang["size"])
         parts.append(
-            f'<text x="518" y="{ry}" text-anchor="end" font-family="{FONT_MONO}" font-size="12" font-weight="600" fill="{t["val"]}">{html.escape(pct_str)}</text>'
-            f'<text x="614" y="{ry}" text-anchor="end" font-family="{FONT_MONO}" font-size="11.5" fill="{t["muted"]}">{html.escape(size_str)}</text>'
+            f'  <text x="616" y="{ry}" text-anchor="end" font-family="{FONT_MONO}" font-size="12" font-weight="600" fill="{t["val"]}">{html.escape(pct_str)}</text>'
         )
 
     parts.append("</svg>\n")
@@ -237,7 +228,7 @@ def main() -> int:
             build_tui_panel(user, theme_name), encoding="utf-8"
         )
 
-    print(f"Generated TUI telemetry SVGs in {out_dir}")
+    print(f"Generated cleaned TUI telemetry SVGs in {out_dir}")
     return 0
 
 
